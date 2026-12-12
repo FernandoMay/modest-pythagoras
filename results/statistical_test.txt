@@ -1,0 +1,7 @@
+=== STATISTICAL ANALYSIS RESILIENCE RESULTS ===
+
+Comparing P95 Tail Latency under Heavy Load (lambda=1.1, tau=50ms):
+JSQ P95 Mean: 656.86 ms (SEM=0.825)
+UAER P95 Mean: 14368.94 ms (SEM=29.736)
+Cliff's Delta Effect Size d: -1.0000
+Magnitude of Effect: Large (Cliff's Delta benchmark values: small >= 0.147, medium >= 0.33, large >= 0.474)

@@ -1,0 +1,44 @@
+=== KEYWORD: prioridad ===
+=== KEYWORD: priorización ===
+=== KEYWORD: simulaci ===
+=== KEYWORD: evento ===
+=== KEYWORD: acadé ===
+=== KEYWORD: jsq ===
+=== KEYWORD: uaer ===
+=== KEYWORD: rpr ===
+Match 1 at index 9128:
+... words to use on your resume that show leadership","can write some lyrics for your heartbreak anthem titled “Lovesick”","can give you some ideas to surprise your movie-loving friend on their birthday","can explain your code to you, line by line","can draft an email accepting the job offer and export...
+
+Match 2 at index 46284:
+...ull,\"UgNc6e\"],[45773193,null,true,null,null,null,\"glLDic\"],[45755612,null,false,null,null,null,\"GZ8Fge\"],[45753517,null,false,null,null,null,\"ZRPrxf\"],[45677359,null,false,null,null,null,\"Y3Xc4b\"],[45708952,null,false,null,null,null,\"Z3vshd\"],[45733688,null,true,null,null,null,\"ubFS0e\"...
+
+Match 3 at index 273287:
+... .3s linear}rich-textarea .ql-editor.ql-blank:after{content:attr(data-placeholder);display:block;margin-top:-24px;visibility:hidden}rich-textarea.enterprise .ql-editor.ql-blank:before{inset-inline:20px 16px}rich-textarea.enterprise .ql-editor.ql-blank:after{content:"encrypted";color:var(--bard-color...
+
+Match 4 at index 273362:
+...holder);display:block;margin-top:-24px;visibility:hidden}rich-textarea.enterprise .ql-editor.ql-blank:before{inset-inline:20px 16px}rich-textarea.enterprise .ql-editor.ql-blank:after{content:"encrypted";color:var(--bard-color-form-field-placeholder);font-family:Google Symbols;position:absolute;visib...
+
+Match 5 at index 273576:
+...-bard-color-form-field-placeholder);font-family:Google Symbols;position:absolute;visibility:visible;font-size:20px;margin-left:-3px}rich-textarea.enterprise.simplified-mobile-input .ql-editor.ql-blank:after{display:block;margin-top:0;top:0;inset-inline-start:0}rich-textarea.lm-placeholder.simplified...
+
+Match 6 at index 274837:
+...ea .ql-editor.ql-blank:before{opacity:1;-webkit-transition:opacity .25s linear;transition:opacity .25s linear}.discovery-feed-theme rich-textarea.enterprise .ql-editor.ql-blank:after{opacity:1;-webkit-transition:opacity .25s linear;transition:opacity .25s linear}.discovery-feed-theme rich-textarea.h...
+
+Match 7 at index 295067:
+...k:0;flex-shrink:0}:root .light-theme{--bard-color-neutral-90:#e3e3e3;--bard-color-neutral-95:#f2f2f2;--bard-color-neutral-96:#f4f3f2;--bard-color-enterprise-greeting:#c7c7c7;--bard-color-custom-primary-container:#d3e3fd;--bard-color-surface-tint:#6991d6;--bard-color-tertiary-60:#1ea446;--bard-color-...
+
+Match 8 at index 300771:
+...ing-gradient-step-2:#f0f4f9;--bard-color-imagen-loading-gradient-step-3:#d3dbe5;--bard-color-imagen-selection-dialog-background:#fff;--bard-color-enterprise-disclaimer-encrypted:#8e4e00;--bard-color-enterprise-disclaimer-encrypted-background:#ffdcc1;--bard-color-planner-status-indicator-bar-error:#e...
+
+Match 9 at index 300824:
+...ng-gradient-step-3:#d3dbe5;--bard-color-imagen-selection-dialog-background:#fff;--bard-color-enterprise-disclaimer-encrypted:#8e4e00;--bard-color-enterprise-disclaimer-encrypted-background:#ffdcc1;--bard-color-planner-status-indicator-bar-error:#ec928e;--bard-color-planner-status-indicator-bar-warni...
+
+Match 10 at index 303112:
+...) srgb r g b/0.94)}:root .dark-theme{--bard-color-neutral-90:#37393b;--bard-color-neutral-95:#2a2a2a;--bard-color-neutral-96:#0e0e0f;--bard-color-enterprise-greeting:#474747;--bard-color-custom-primary-container:#222327;--bard-color-surface-tint:#d1e1ff;--bard-color-tertiary-60:#1ea446;--bard-color-...
+
+Match 11 at index 308940:
+...-gradient-step-2:#1e1f20;--bard-color-imagen-loading-gradient-step-3:#35383b;--bard-color-imagen-selection-dialog-background:#202124;--bard-color-enterprise-disclaimer-encrypted:#8e4e00;--bard-color-enterprise-disclaimer-encrypted-background:#ffdcc1;--bard-color-planner-status-indicator-bar-error:#e...
+
+Match 12 at index 308993:
+...gradient-step-3:#35383b;--bard-color-imagen-selection-dialog-background:#202124;--bard-color-enterprise-disclaimer-encrypted:#8e4e00;--bard-color-enterprise-disclaimer-encrypted-background:#ffdcc1;--bard-color-planner-status-indicator-bar-error:#ec928e;--bard-color-planner-status-indicator-bar-warni...
+

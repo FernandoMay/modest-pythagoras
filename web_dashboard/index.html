@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDIS Workspace - Urgency-Aware Edge Routing Simulator</title>
+    <!-- Premium Google Fonts: Outfit & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for futuristic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN for live analytical graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Abstract Ambient Glow Backgrounds -->
+    <div class="ambient-glow bg-glow-purple"></div>
+    <div class="ambient-glow bg-glow-blue"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header glass-card">
+            <div class="header-title">
+                <i class="fa-solid fa-brain glow-icon"></i>
+                <div class="title-text">
+                    <h1>Sistemas de Inteligencia NeuroDigital (NDIS)</h1>
+                    <p>Módulo de Control y Simulación de Redes Cognitivas Adaptativas v1.0</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="meta-badge">
+                    <span class="pulse-indicator"></span>
+                    <span id="simulator-status-text">MOTOR INACTIVO</span>
+                </div>
+                <div class="meta-author">Dr. Fernando May Fuentes</div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="app-grid">
+            <!-- LEFT COLUMN: CONTROLS -->
+            <section class="control-panel glass-card">
+                <div class="section-title">
+                    <i class="fa-solid fa-sliders text-cyan"></i>
+                    <h2>Parámetros Operacionales</h2>
+                </div>
+                
+                <div class="control-group">
+                    <label for="policy-select">Política de Enrutamiento</label>
+                    <div class="policy-pill-selector">
+                        <input type="radio" id="policy-jsq" name="routing-policy" value="JSQ" checked>
+                        <label for="policy-jsq">
+                            <span class="policy-name">JSQ</span>
+                            <span class="policy-desc">Join Shortest Queue</span>
+                        </label>
+
+                        <input type="radio" id="policy-rpr" name="routing-policy" value="RPR">
+                        <label for="policy-rpr">
+                            <span class="policy-name">RPR</span>
+                            <span class="policy-desc">Random Priority</span>
+                        </label>
+
+                        <input type="radio" id="policy-uaer" name="routing-policy" value="UAER">
+                        <label for="policy-uaer" class="glow-border-btn">
+                            <span class="policy-name highlight-text">UAER</span>
+                            <span class="policy-desc">Urgency-Aware Edge</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="slider-header">
+                        <label for="lambda-rate">Tasa de Entrada &lambda; (Carga de Trabajo)</label>
+                        <span id="lambda-val" class="val-display">0.90 tasks/ms</span>
+                    </div>
+                    <input type="range" id="lambda-rate" min="0.10" max="1.50" step="0.05" value="0.90">
+                    <div class="slider-labels">
+                        <span>Carga Nominal (0.1)</span>
+                        <span>Saturación (1.5)</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="slider-header">
+                        <label for="telemetry-lag">Retraso de Telemetría &tau; (Obsolescencia)</label>
+                        <span id="tau-val" class="val-display">50 ms</span>
+                    </div>
+                    <input type="range" id="telemetry-lag" min="0" max="200" step="10" value="50">
+                    <div class="slider-labels">
+                        <span>Inmediato (0)</span>
+                        <span>Retraso Fuerte (200)</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="slider-header">
+                        <label for="simulation-speed">Velocidad del Reloj Virtual</label>
+                        <span id="speed-val" class="val-display">1.0x</span>
+                    </div>
+                    <input type="range" id="simulation-speed" min="0.25" max="3.0" step="0.25" value="1.0">
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-start" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> Iniciar Simulación
+                    </button>
+                    <button id="btn-reset" class="btn btn-secondary">
+                        <i class="fa-solid fa-rotate-left"></i> Restablecer
+                    </button>
+                </div>
+            </section>
+
+            <!-- CENTER COLUMN: VISUALIZATION CANVAS -->
+            <section class="simulation-view glass-card">
+                <div class="section-title">
+                    <i class="fa-solid fa-network-wired text-purple"></i>
+                    <h2>Visualización de Flujo Semántico en Tiempo Real</h2>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="network-canvas"></canvas>
+                </div>
+                <div class="canvas-legend">
+                    <span class="legend-item"><span class="dot dot-red"></span>Alta Urgencia</span>
+                    <span class="legend-item"><span class="dot dot-cyan"></span>Urgencia Nominal</span>
+                    <span class="legend-item"><span class="dot dot-purple"></span>Desvío a la Nube</span>
+                    <span class="legend-item"><span class="dot dot-gray"></span>Descartado (Drop)</span>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: ANALYTICS & STATS -->
+            <section class="analytics-panel glass-card">
+                <div class="section-title">
+                    <i class="fa-solid fa-chart-line text-green"></i>
+                    <h2>Métricas de Rendimiento Críticas</h2>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card bg-cyan">
+                        <span class="metric-label">Latencia de Cola P95</span>
+                        <div class="metric-value" id="stat-latency">-- ms</div>
+                        <span class="metric-trend" id="latency-trend">Sólida estabilidad de cola</span>
+                    </div>
+                    
+                    <div class="metric-card bg-purple">
+                        <span class="metric-label">Completion Ratio</span>
+                        <div class="metric-value" id="stat-completion">-- %</div>
+                        <!-- Running progress ring -->
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="completion-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card bg-green">
+                        <span class="metric-label">Semantic Drift Rate</span>
+                        <div class="metric-value" id="stat-drift">--</div>
+                        <span class="metric-trend" id="drift-trend">Grado de fidelidad humana-IA</span>
+                    </div>
+
+                    <div class="metric-card bg-orange">
+                        <span class="metric-label">Cloud Offloading Ratio</span>
+                        <div class="metric-value" id="stat-cloud-offload">-- %</div>
+                        <span class="metric-trend" id="cloud-trend">Preservación de Edge</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="latency-cdf-chart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM PANEL: THEORETICAL FRAMEWORK & MATHEMATICAL EXPLANATIONS -->
+        <footer class="framework-details glass-card">
+            <div class="footer-layout">
+                <div class="ndia-stack-nav">
+                    <h3>Pila Arquitectónica NDIA (Pila de 5 Capas)</h3>
+                    <div class="ndia-layers">
+                        <div class="ndia-layer" data-layer="5">
+                            <span class="layer-num">5</span>
+                            <span class="layer-name">Sincronización de Feedback (HFSL)</span>
+                        </div>
+                        <div class="ndia-layer" data-layer="4">
+                            <span class="layer-num">4</span>
+                            <span class="layer-name">Inteligencia Cognitiva Distribuida (DCIL)</span>
+                        </div>
+                        <div class="ndia-layer active" data-layer="3">
+                            <span class="layer-num">3</span>
+                            <span class="layer-name">Redes Cognitivas Adaptativas (ACN)</span>
+                        </div>
+                        <div class="ndia-layer" data-layer="2">
+                            <span class="layer-num">2</span>
+                            <span class="layer-name">Codificación Semántica de Intención (SIEL)</span>
+                        </div>
+                        <div class="ndia-layer" data-layer="1">
+                            <span class="layer-num">1</span>
+                            <span class="layer-name">Adquisición Cognitiva (CAL)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="math-framework-explanation" id="math-explanation">
+                    <h3>Formalismo de Capa 3: Redes Cognitivas Adaptativas (ACN)</h3>
+                    <div class="math-content">
+                        <p class="math-intro">Bajo la política de enrutamiento activa:</p>
+                        <div class="math-formula" id="current-math-formula">
+                            $$f: S_{raw}(t) \rightarrow V_c(t) = [a_1, a_2, a_3, a_4, a_5]$$
+                        </div>
+                        <p class="math-desc" id="current-math-desc">
+                            Cargando descripción teórica de la política...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
